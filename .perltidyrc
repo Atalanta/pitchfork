@@ -1,0 +1,3 @@
+# Four spaces, matching the other Perl scripts under ~/Developer.
+-i=4
+-l=100
