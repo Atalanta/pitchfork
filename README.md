@@ -10,6 +10,17 @@ The default follows the note "Bootstrap an F# solution with Expecto": a solution
 
 `--reqnroll` adds a scenario project. Reqnroll hosts feature files in C# or VB, so `tests/NAME.Specs` is C# and `tests/NAME.Bindings` is F#. The specs project references the bindings and lists them in `reqnroll.json`. This can be combined with either unit-test style. The first time, the script installs `Reqnroll.Templates.DotNet` if that template is not already installed.
 
+`perl pitchfork.pl MyApp --reqnroll` creates:
+
+```text
+MyApp/
+  MyApp.slnx
+  src/MyApp/
+  tests/MyApp.Tests/
+  tests/MyApp.Specs/      C#, feature files
+  tests/MyApp.Bindings/   F#, step definitions
+```
+
 ## Requirements
 
 - Perl 5.34 or later. The script uses only modules that ship with Perl.
