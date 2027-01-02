@@ -1,14 +1,14 @@
 # pitchfork
 
-`pitchfork` creates an F# solution with an application project and a test project, so the usual `dotnet new` sequence does not have to be typed again.
+`pitchfork` creates an F# solution with an application project and a test project, so you don't have to type the usual `dotnet new` sequence again.
 
-The default follows the note "Bootstrap an F# solution with Expecto": a solution, `src/NAME`, `tests/NAME.Tests`, an Expecto reference, a project reference, and `Tests.fs` listed before `Program.fs`. It also adds the two packages that let `dotnet test` see Expecto, and sets `GenerateProgramFile` to false. The solution file is `.slnx`.
+The default follows the note "Bootstrap an F# solution with Expecto": a solution, `src/NAME`, `tests/NAME.Tests`, an Expecto reference, a project reference, and `Tests.fs` listed before `Program.fs`. It also adds the two adapter packages through which `dotnet test` finds Expecto tests, and sets `GenerateProgramFile` to false. The solution file is `.slnx`.
 
-`dotnet run --project tests/NAME.Tests` still runs the tests. `dotnet test` does not, unless those adapter packages are present. They are added by default. Expecto itself is a console program; `dotnet test` is a different runner and cannot see it without an adapter.
+`dotnet run --project tests/NAME.Tests` runs the tests in any case. `dotnet test` runs them only when the adapter packages are present, and the script adds them by default. Expecto itself is a console program, and `dotnet test` is a different runner that finds Expecto tests only through an adapter.
 
 `--sprout` uses Sprout instead of Expecto. Sprout has no `dotnet test` adapter. The generated program calls `runTestSuite`, and the tests run with `dotnet run`.
 
-`--reqnroll` adds a scenario project. Reqnroll hosts feature files in C# or VB, so `tests/NAME.Specs` is C# and `tests/NAME.Bindings` is F#. The specs project references the bindings and lists them in `reqnroll.json`. This can be combined with either unit-test style. The first time, the script installs `Reqnroll.Templates.DotNet` if that template is not already installed.
+`--reqnroll` adds a scenario project. Reqnroll hosts feature files in C# or VB, so `tests/NAME.Specs` is C# and `tests/NAME.Bindings` is F#. The specs project references the bindings and lists them in `reqnroll.json`. You can combine `--reqnroll` with either unit-test style. The first time, the script installs `Reqnroll.Templates.DotNet` if that template is not already installed.
 
 `perl pitchfork.pl MyApp --reqnroll` creates:
 
@@ -25,7 +25,7 @@ MyApp/
 
 - Perl 5.34 or later. The script uses only modules that ship with Perl.
 - The .NET 10 SDK or later, on `PATH`.
-- Git, unless `--no-git` is given. Git is also used to see whether the directory is already inside a work tree.
+- Git, unless you pass `--no-git`. The script also runs Git to check whether the directory is already inside a work tree.
 
 To get all three, run this in the repository:
 
@@ -63,7 +63,7 @@ pitchfork MyApp
 prove t
 ```
 
-The tests use a stand-in for `dotnet`, so they do not restore packages or use the network.
+The tests run the script against a stand-in for `dotnet`, so they restore no packages and make no network requests.
 
 ## Licence
 

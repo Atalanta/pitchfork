@@ -26,8 +26,8 @@ Creates DIRECTORY, or ./NAME, holding:
   tests/NAME.Tests/
 
 The test project references the application. By default it uses Expecto,
-with the adapter that lets dotnet test see the tests. --sprout uses
-Sprout instead, and those tests run with dotnet run.
+with the adapter through which dotnet test finds the tests. --sprout
+uses Sprout instead, and those tests run with dotnet run.
 
 --reqnroll adds tests/NAME.Specs and tests/NAME.Bindings. Reqnroll hosts
 feature files in C# or VB, so the specs project is C#. The step
