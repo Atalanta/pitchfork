@@ -2,7 +2,7 @@
 
 `pitchfork` creates an F# solution with an application project and a test project, so you don't have to type the usual `dotnet new` sequence again.
 
-The default follows the note "Bootstrap an F# solution with Expecto": a solution, `src/NAME`, `tests/NAME.Tests`, an Expecto reference, a project reference, and `Tests.fs` listed before `Program.fs`. It also adds the two adapter packages through which `dotnet test` finds Expecto tests, and sets `GenerateProgramFile` to false. The solution file is `.slnx`.
+By default the script creates a solution, `src/NAME`, `tests/NAME.Tests`, an Expecto reference, a project reference, and `Tests.fs` listed before `Program.fs`. It also adds the two adapter packages through which `dotnet test` finds Expecto tests, and sets `GenerateProgramFile` to false. The solution file is `.slnx`.
 
 `dotnet run --project tests/NAME.Tests` runs the tests in any case. `dotnet test` runs them only when the adapter packages are present, and the script adds them by default. Expecto itself is a console program, and `dotnet test` is a different runner that finds Expecto tests only through an adapter.
 
