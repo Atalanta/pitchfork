@@ -27,6 +27,14 @@ MyApp/
 - The .NET 10 SDK or later, on `PATH`.
 - Git, unless `--no-git` is given. Git is also used to see whether the directory is already inside a work tree.
 
+To get all three, run this in the repository:
+
+```sh
+nix develop
+```
+
+It starts a shell with the .NET 10 SDK, Perl and Git, and turns off the SDK's telemetry and welcome banner. Without Nix, install the .NET SDK from <https://dotnet.microsoft.com/download>, and Perl and Git from your system's package manager.
+
 ## Use
 
 From a checkout:
