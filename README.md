@@ -64,3 +64,7 @@ prove t
 ```
 
 The tests use a stand-in for `dotnet`, so they do not restore packages or use the network.
+
+## Licence
+
+GPL-3.0-or-later. See `LICENSE`.
